@@ -1,6 +1,6 @@
 # InstructIR: High-Quality Image Restoration Following Human Instructions
 
-Welcome to our project repository! We are Arindham Srinivasan (21BCE1262) and Arvind Venkat Ramanan (21BCE1160), and we are thrilled to present our collaborative project on high-quality image restoration following human instructions.
+Welcome to our project repository! We are Arindham Srinivasan and Arvind Venkat Ramanan, and we are thrilled to present our collaborative project on high-quality image restoration following human instructions.
 
 ## Project Overview
 
