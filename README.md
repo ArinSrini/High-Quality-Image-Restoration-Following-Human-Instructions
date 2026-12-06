@@ -11,7 +11,7 @@ This project applies and stress-tests **InstructIR** (Conde, Geigle and Timofte,
 
 ![Rain removal followed by a retouching instruction](images/results/rain_results.png)
 
-## What we did
+## What We Did
 
 1. **Reproduction.** We set up the pretrained 7-degradation InstructIR checkpoint (NAFNet image backbone plus a sentence-encoder text branch) and re-ran the published demos: deraining, denoising (σ = 50), motion deblurring (GoPro) and low-light enhancement (LOL). Notebook: `Project_Demo.ipynb`.
 2. **Instruction chaining.** Instead of one instruction per image, we applied two in sequence. For example, *"remove the raindrops, keep the content intact"* followed by *"make it look stunning, like a professional photo"*. This tests whether the model treats the second request as a new task or degrades an already-clean image.
@@ -26,7 +26,7 @@ This project applies and stress-tests **InstructIR** (Conde, Geigle and Timofte,
 | ![](images/results/rain_results.png) | **Rain streaks.** Removed cleanly while keeping the bird and the texture of the rocks. The follow-up instruction lifts exposure and colour. |
 | ![](images/results/Custom%20Images/dark.png) | **Own photo, near-black screen.** "Brighten the image, very dark it is" recovers readable on-screen text from an almost black capture, with no reference image. |
 
-**What we learned**
+**What We Learned**
 
 - **Single instructions generalise well** to our own photos, even though the phrasing was informal and nothing like the benchmark prompts.
 - **Compound instructions are the weak spot.** When one sentence named two degradations (noise *and* camera shake), the first pass gave only a mild improvement. A separate follow-up instruction aimed at sharpness produced clearly crisper edges, such as the spectacle frames in our handheld portraits. Turn-by-turn instructions worked better than one combined request.
@@ -34,7 +34,7 @@ This project applies and stress-tests **InstructIR** (Conde, Geigle and Timofte,
 
 *These are qualitative observations on a small set of images, not a benchmark. Our own photos have no clean reference, so PSNR/SSIM cannot be computed for them.*
 
-## Run it
+## Run It
 
 ```bash
 pip install -r requirements_gradio.txt
@@ -44,7 +44,7 @@ jupyter notebook Custom_Demo.ipynb
 
 The pretrained weights are in `models/` (`im_instructir-7d.pt`, `lm_instructir-7d.pt`). A GPU is optional, since inference on these image sizes runs on CPU.
 
-## Repository layout
+## Repository Layout
 
 ```
 Project_Demo.ipynb      reproduction on the paper's benchmark images + instruction chaining
